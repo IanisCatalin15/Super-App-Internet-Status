@@ -1,0 +1,244 @@
+<div class="timeline-panel">
+    <div class="timeline-toolbar" role="toolbar" aria-label="Timeline controls">
+        <div class="timeline-toolbar__start">
+        <div class="timeline-toolbar__left">
+            <nav class="timeline-mode-tabs" id="timeline-mode-tabs" role="tablist" aria-label="Timeline data source">
+                <button type="button" class="timeline-mode-tab is-active" data-mode="stores" role="tab" aria-selected="true">
+                    <svg class="tl-icon tl-icon--tab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                        <path d="M7 20h10"></path>
+                        <path d="M9 8h6"></path>
+                    </svg>
+                    <span>Routers</span>
+                </button>
+                <button type="button" class="timeline-mode-tab" data-mode="devices" role="tab" aria-selected="false">
+                    <svg class="tl-icon tl-icon--tab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="3" width="16" height="12" rx="2"></rect>
+                        <path d="M8 19h8"></path>
+                        <path d="M12 15v4"></path>
+                        <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"></circle>
+                        <circle cx="15" cy="9" r="1" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span>Devices</span>
+                </button>
+            </nav>
+        </div>
+        <div class="timeline-range-group">
+            <div class="timeline-range-badge" id="timeline-range-badge">
+                <svg class="tl-icon tl-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span id="timeline-range">Loading time range…</span>
+            </div>
+            <button
+                type="button"
+                class="timeline-info-btn"
+                id="timeline-help-btn"
+                aria-label="Reporting help"
+                title="How to report incidents"
+            >
+                <svg class="tl-icon tl-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 10v6"></path>
+                    <circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"></circle>
+                </svg>
+            </button>
+        </div>
+        </div>
+        <div class="timeline-toolbar__center">
+            <div class="device-bulk-report-bar" id="device-bulk-report-bar" hidden>
+                <span class="device-bulk-report-count" id="device-bulk-report-count">0 segments selected</span>
+                <button type="button" class="btn primary compact" id="device-bulk-report-btn">Multiple Report</button>
+                <button type="button" class="btn ghost compact" id="device-bulk-report-clear">Clear selection</button>
+            </div>
+        </div>
+        <div class="timeline-toolbar__end">
+        <div class="timeline-toolbar__exports">
+            <button type="button" class="timeline-action-chip" id="menu-export-csv">
+                <svg class="tl-icon tl-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12"></path>
+                    <path d="M8 11l4 4 4-4"></path>
+                    <path d="M4 19h16"></path>
+                </svg>
+                <span>Export CSV</span>
+            </button>
+            <button type="button" class="timeline-action-chip" id="menu-export-reports-csv">
+                <svg class="tl-icon tl-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8z"></path>
+                    <path d="M14 2v6h6"></path>
+                    <path d="M12 11v6"></path>
+                    <path d="M9 14h6"></path>
+                </svg>
+                <span>Export Reports CSV</span>
+            </button>
+        </div>
+        </div>
+    </div>
+
+    <div class="timeline-router-filters" id="timeline-router-filters" hidden>
+        <div class="timeline-filter-group" id="timeline-router-category-filters">
+            <span class="timeline-filter-label">Category</span>
+            <button type="button" class="timeline-filter-chip timeline-router-chip is-active" data-router-category="all">All</button>
+            <button type="button" class="timeline-filter-chip timeline-router-chip" data-router-category="down">Internet Down</button>
+            <button type="button" class="timeline-filter-chip timeline-router-chip" data-router-category="backup">Primary Down</button>
+        </div>
+    </div>
+
+    <div class="timeline-device-filters" id="timeline-device-filters" hidden>
+        <div class="timeline-filter-group" id="timeline-category-filters">
+            <span class="timeline-filter-label">Category</span>
+            <button type="button" class="timeline-filter-chip is-active" data-category="all">All</button>
+            <button type="button" class="timeline-filter-chip" data-category="Price Checkers">Price Checkers >2h</button>
+            <button type="button" class="timeline-filter-chip" data-category="Music">Music</button>
+            <button type="button" class="timeline-filter-chip" data-category="Cash Registers">Cash Registers</button>
+            <button type="button" class="timeline-filter-chip" data-category="Switches">Switches</button>
+        </div>
+        <div class="timeline-filter-group timeline-status-filters" id="timeline-status-filters">
+            <span class="timeline-filter-label">Status</span>
+            <button type="button" class="timeline-filter-chip timeline-status-chip is-active" data-status="all">All</button>
+            <button type="button" class="timeline-filter-chip timeline-status-chip" data-status="solved-reported" title="Closed and reported">Solved · reported</button>
+            <button type="button" class="timeline-filter-chip timeline-status-chip" data-status="solved-unreported" title="Closed without report">Solved · Unreported</button>
+            <button type="button" class="timeline-filter-chip timeline-status-chip" data-status="unreported" title="Still offline, not reported">Unreported</button>
+            <button type="button" class="timeline-filter-chip timeline-status-chip" data-status="reported-offline" title="Reported, still offline">Reported · Offline</button>
+        </div>
+    </div>
+
+    <div id="timeline-wrapper" class="timeline-wrapper" aria-live="polite">
+        <div class="timeline-loading">Loading timeline...</div>
+    </div>
+
+    <div class="timeline-tooltip" id="timeline-tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <div class="report-modal" id="report-view-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="report-modal-card">
+            <div class="report-modal-header">
+                <div class="report-modal-title" id="report-view-title">Report Details</div>
+                <button type="button" class="modal-close" id="report-view-close" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="report-view" id="report-view"></div>
+            <div class="report-list" id="report-list" aria-live="polite"></div>
+            <div class="report-view-actions report-view-actions--ticket" id="device-ticket-actions-host" hidden></div>
+        </div>
+    </div>
+
+    <div class="incident-reports-panel" id="incident-reports-panel" aria-live="polite">
+        <div class="incident-reports-header">
+            <svg class="tl-icon tl-icon--section" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 2v6h6"></path>
+                <path d="M8 11h8"></path>
+                <path d="M8 15h5"></path>
+            </svg>
+            <h2 class="incident-reports-title">Incident Reports</h2>
+        </div>
+        <div class="incident-toolbar">
+            <label class="incident-search-wrap">
+                <svg class="tl-icon tl-icon--sm incident-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3-3"></path>
+                </svg>
+                <input type="text" id="incident-search" class="incident-search" placeholder="Search store, device, tag, owner, CRM..." />
+            </label>
+            <div class="incident-summary" id="incident-summary">0 / 0 reports</div>
+        </div>
+        <div class="incident-reports-list" id="incident-reports-list" aria-live="polite"></div>
+    </div>
+
+    <div class="report-modal" id="edit-update-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="report-modal-card edit-update-card">
+            <div class="report-modal-header">
+                <div class="report-modal-title">Edit Update</div>
+                <button type="button" class="modal-close" id="edit-update-close" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="form-row full">
+                <label for="edit-update-text">Update text</label>
+                <textarea id="edit-update-text" rows="5" placeholder="Write your update here..."></textarea>
+            </div>
+            <div class="form-actions full" style="margin-top:16px;">
+                <button type="button" class="btn ghost" id="edit-update-cancel">Close</button>
+                <button type="button" class="btn primary" id="edit-update-done">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden CRM/tag form fields; mounted into #report-view-modal when creating reports -->
+    <div id="ticket-form-template" class="ticket-form-template" hidden aria-hidden="true">
+        <div class="ticket-form-body" id="ticket-form-body">
+            <div class="pc-ticket-bulk-summary" id="pc-ticket-bulk-summary" hidden></div>
+            <div id="pc-ticket-link-block" class="pc-ticket-link-block">
+                <label for="pc-ticket-link-input">CRM Ticket Link</label>
+                <input
+                    id="pc-ticket-link-input"
+                    class="pc-ticket-input"
+                    type="url"
+                    placeholder="https://crm.avroraro.lan/"
+                    autocomplete="off"
+                />
+            </div>
+            <div class="pc-ticket-tag-stack">
+                <label id="pc-ticket-tag-label" class="pc-ticket-field-label" for="pc-ticket-tag-trigger">Tag</label>
+                <div class="pc-ticket-tag-picker" id="pc-ticket-tag-picker">
+                    <button
+                        type="button"
+                        class="pc-ticket-tag-trigger"
+                        id="pc-ticket-tag-trigger"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-labelledby="pc-ticket-tag-label"
+                    >
+                        <span class="pc-ticket-tag-trigger-text is-placeholder" id="pc-ticket-tag-trigger-text">Select tag</span>
+                        <span class="pc-ticket-tag-trigger-chevron" aria-hidden="true"></span>
+                    </button>
+                    <ul class="pc-ticket-tag-menu" id="pc-ticket-tag-menu" role="listbox" hidden></ul>
+                </div>
+                <select id="pc-ticket-tag-select" class="pc-ticket-tag-select-sr" aria-labelledby="pc-ticket-tag-label" tabindex="-1">
+                    <option value="">Select tag</option>
+                </select>
+            </div>
+            <div class="pc-ticket-footer">
+                <button id="pc-ticket-save-btn" class="btn primary report-save-btn" type="button" disabled>Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="report-modal" id="timeline-help-modal" role="dialog" aria-modal="true" aria-labelledby="timeline-help-title" aria-hidden="true">
+        <div class="report-modal-card timeline-help-card">
+            <div class="report-modal-header">
+                <div class="timeline-help-header-text">
+                    <div class="timeline-help-step-label" id="timeline-help-step-label">Step 1 of 3</div>
+                    <div class="report-modal-title" id="timeline-help-title">Routers timeline</div>
+                </div>
+                <button type="button" class="modal-close" id="timeline-help-close" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="timeline-help-steps" id="timeline-help-steps" role="tablist" aria-label="Help pages"></div>
+            <div class="timeline-help-body" id="timeline-help-body"></div>
+            <div class="timeline-help-wizard-footer">
+                <div class="timeline-help-wizard-nav">
+                    <button type="button" class="btn ghost compact timeline-help-nav-btn" id="timeline-help-back" hidden>Previous page</button>
+                    <button type="button" class="btn primary compact timeline-help-nav-btn" id="timeline-help-forward" data-action="next">Next page</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="report-modal" id="confirm-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="report-modal-card confirm-card">
+            <div class="confirm-icon">🗑</div>
+            <div class="confirm-title" id="confirm-modal-title">Are you sure?</div>
+            <div class="confirm-message" id="confirm-modal-message">This action cannot be undone.</div>
+            <div class="form-actions" style="justify-content:center; gap:12px; margin-top:20px;">
+                <button type="button" class="btn ghost" id="confirm-cancel">Cancel</button>
+                <button type="button" class="btn ghost danger" id="confirm-ok">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-toasts" id="timeline-toasts" aria-live="polite"></div>
+</div>

@@ -1,0 +1,131 @@
+# =============================================================================
+# Internet Down = neither Primary nor Backup ONT up (full store blackout).
+# While a store is offline (+ 10m after recovery), device alerts are suppressed
+# so cascade ping failures do not create peripheral incidents.
+#
+# Router primary/backup-only states are NOT alerted here (Grafana timeline only).
+#
+# Thresholds:
+#   - DeviceStoreNoInternet (P down + B down): for: 30s
+#   - Peripherals: for: 10m, unless WAN suppress active
+# =============================================================================
+groups:
+  - name: grafana_new_device_incidents
+    interval: 15s
+
+    rules:
+
+      # 1 = full WAN blackout (neither Primary nor Backup up).
+      - record: store:network_blackout_by_store
+        expr: |
+          (
+            max by (store) (
+              (
+                {__name__=~"router_status4(_projects)?",ONT_Primary=~"(?i)^down$",ONT_Backup=~"(?i)^(down|none)$"}
+                or
+                {__name__=~"router_status4(_projects)?",ONT_Primary=~"(?i)^none$",ONT_Backup=~"(?i)^down$"}
+              ) * 0 + 1
+            )
+          )
+          or
+          (0 * count by (store) ({__name__=~"router_status4(_projects)?"}))
+
+      # Suppress peripherals: entire blackout + 10m after WAN returns.
+      - record: store:wan_suppress_peripherals_combined
+        expr: |
+          (
+            store:network_blackout_by_store > 0
+          )
+          or
+          (
+            store:network_blackout_by_store == 0
+            and on (store) (
+              max_over_time(store:network_blackout_by_store[10m]) > 0
+            )
+          )
+
+      - alert: DeviceStoreNoInternet
+        expr: store:network_blackout_by_store > 0
+        for: 30s
+        labels:
+          severity: critical
+          device_type: primary-link
+          store: "{{ $labels.store }}"
+        annotations:
+          store_code: '{{ $labels.store }}'
+          device_name: '{{ $labels.store }}-INTERNET'
+
+      - alert: DeviceOfflineSwitchPrimary
+        expr: |
+          (
+            device_ping_status_switches{device_type="Switch_Principal"} == 0
+          )
+          unless on (store) store:wan_suppress_peripherals_combined
+        for: 10m
+        labels:
+          severity: critical
+          device_type: switches-primary
+          store: "{{ $labels.store }}"
+        annotations:
+          store_code: '{{ $labels.store }}'
+          device_name: '{{ $labels.instance }}'
+
+      - alert: DeviceOfflineSwitchSecondary
+        expr: |
+          (
+            device_ping_status_switches{device_type="Switch_Secundar"} == 0
+          )
+          unless on (store) store:wan_suppress_peripherals_combined
+        for: 10m
+        labels:
+          severity: warning
+          device_type: switches-secondary
+          store: "{{ $labels.store }}"
+        annotations:
+          store_code: '{{ $labels.store }}'
+          device_name: '{{ $labels.instance }}'
+
+      - alert: DeviceOfflineCashRegister
+        expr: |
+          (
+            device_ping_status_v3_t{device_type=~"Casa_1|Casa_2|Casa_3"} == 0
+          )
+          unless on (store) store:wan_suppress_peripherals_combined
+        for: 10m
+        labels:
+          severity: critical
+          device_type: cash-register
+          store: "{{ $labels.store }}"
+        annotations:
+          store_code: '{{ $labels.store }}'
+          device_name: '{{ $labels.store }}-{{ $labels.device_type }}'
+
+      - alert: DeviceOfflineMusic
+        expr: |
+          (
+            device_ping_status_v3_t{device_type=~"M1|M2"} == 0
+          )
+          unless on (store) store:wan_suppress_peripherals_combined
+        for: 10m
+        labels:
+          severity: low
+          device_type: music
+          store: "{{ $labels.store }}"
+        annotations:
+          store_code: '{{ $labels.store }}'
+          device_name: '{{ $labels.store }}-{{ $labels.device_type }}'
+
+      - alert: DeviceOfflinePriceChecker
+        expr: |
+          (
+            device_ping_status_pc_test{device_type="PriceChecker"} == 0
+          )
+          unless on (store) store:wan_suppress_peripherals_combined
+        for: 10m
+        labels:
+          severity: warning
+          device_type: price-checkers
+          store: "{{ $labels.store }}"
+        annotations:
+          store_code: '{{ $labels.store }}'
+          device_name: '{{ $labels.instance }}'

@@ -1,0 +1,36 @@
+# Webhook-only routing. Alertmanager forwards every FIRING / RESOLVED to the
+# FastAPI backend so device_incidents stays the single source of truth.
+# Alert thresholds & WAN suppress: see ../prometheus/alert_rules.yml
+#
+# IMPORTANT: the bearer token below MUST match `ALERTMANAGER_WEBHOOK_TOKEN` in
+# `.env`. Alertmanager does not interpolate env vars in its YAML, so set both
+# values to the same string. Generate one with: `openssl rand -hex 32`.
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: incidents-webhook
+  group_by: ["store", "alertname", "device_name"]
+  group_wait: 20s
+  group_interval: 1m
+  # Single notification per FIRING (no hourly reminders). The next webhook fires
+  # only when the alert resolves, then again if it re-fires.
+  repeat_interval: 8760h
+
+receivers:
+  - name: incidents-webhook
+    webhook_configs:
+      - url: http://gfn_api:4100/api/incidents/alertmanager
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials: ea8b12b6ab0d15687bab8cb24ea6c2c84dcea7077a2a8fb48736c5884ec70496
+
+# Safety net: while Internet Down is firing, do not forward peripheral alerts.
+inhibit_rules:
+  - source_matchers:
+      - 'alertname = "DeviceStoreNoInternet"'
+    target_matchers:
+      - 'alertname =~ "DeviceOffline.*"'
+    equal: ["store"]
